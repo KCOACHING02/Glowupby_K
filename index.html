@@ -284,7 +284,7 @@ const I={bao:im('data:image/webp;base64,UklGRmRTAABXRUJQVlA4WAoAAAAQAAAAJQEASQEA
 const G={peach:'linear-gradient(145deg,#FFDFCC,#F9C9C1)',sand:'linear-gradient(145deg,#FFE9CC,#F8D6B4)',rose:'linear-gradient(145deg,#FBDDE2,#F5C6D0)',lilac:'linear-gradient(145deg,#F1E1F1,#E6CDE3)'};
 const vis=a=>`<span class="vis ${a.length>1?'two':''}">${a.map(k=>I[k]).join('')}</span>`;
 const LOOK={ // visuel, fond, phrase courte
-  gen3:[['gen3'],G.peach,'12 g de collagène, vitamine C, zinc et biotine'],pulse:[['pulse'],G.sand,'Collagène marin, vitamines et antioxydants'],bao:[['bao'],G.rose,'Fibres, baobab et acérola'],
+  gen3:[['gen3'],G.peach,'12 g de collagène, vitamine C, zinc et biotine'],pulse:[['pulse'],G.sand,'Collagène marin, vitamines et antioxydants'],bao:[['bao'],G.rose,'7 fibres, vitamines C et B2'],
   stm:[['stm'],G.lilac,'Curcuma, ginseng et astaxanthine'],bundle_stm_bao:[['stm','bao'],G.peach,'Le duo fibres et plantes'],stm3d:[['stm3d'],G.sand,'NAD+, resvératrol et ginseng'],omega:[['omega'],G.rose,'Oméga-3, vitamine D3 et olive'],liv:[['liv'],G.lilac,'Cerise, grenade, myrtille et glutathion'],
   ventre_plat:[['bao'],G.rose,'Alimentation et exercices'],cortisol:[['stm','bao'],G.lilac,'Repas simples, routine douce'],perte_poids:[['pulse'],G.sand,'Rééquilibrage et recettes'],cellulite:[['gen3'],G.peach,'Alimentation et peau']};
 const hero=k=>`<div class="hero2" style="background:${LOOK[k][1]}">${vis(LOOK[k][0])}</div>`;
@@ -301,13 +301,14 @@ const INFO={
     c:[['Collagène marin','2 700 mg'],['Vitamine A','63 % des besoins'],['Vitamine E','33 % des besoins'],['Vitamines B3, B6 et B12','24 à 29 % des besoins'],['Zinc et chrome','30 % des besoins'],['Ginseng rouge, cordyceps, reishi','1 000 mg'],['Inuline (fibres)','1 700 mg']],
     b:["Les vitamines B3, B6 et B12 contribuent à réduire la fatigue","La vitamine E et le zinc contribuent à protéger les cellules du stress oxydatif","Le zinc contribue au maintien d'une peau normale","Le chrome contribue au métabolisme normal des glucides, lipides et protéines"],
     u:"Dosages pour 2 sachets par jour, chacun dans 120 à 150 ml d'eau chaude. Contient de la caféine et du poisson."},
-  bao:{t:"Des fibres et des superfruits en une boisson, goût orange-pamplemousse.",
-    c:[['Baobab','fibres et polyphénols'],['Inuline et FOS','prébiotiques'],['Konjac','glucomannane'],['Acérola et canneberge','superfruits']],b:[],
-    u:"À diluer dans un grand verre d'eau, en suivant l'étiquette."},
+  bao:{t:"7 fibres différentes, de l'acérola et des vitamines en une boisson. Goût orange-pamplemousse.",
+    c:[['Fibres de baobab','600 mg'],['Fructo-oligosaccharides (FOS)','570 mg'],['Glucomannane de konjac','550 mg'],['Inuline','500 mg'],['Fibres d\'acacia, de pomme et d\'agrumes','560 mg'],['Vitamine B2','71 % des besoins'],['Vitamine C','64 % des besoins'],['Lactobacillus acidophilus tyndallisé','3 milliards']],
+    b:["Les vitamines B2 et C contribuent à réduire la fatigue","La vitamine C contribue au fonctionnement normal du système immunitaire","La vitamine B2 contribue au maintien d'une peau normale"],
+    u:"1 mesure (5 g) par jour dans 250 ml d'eau ou de jus. Un pot contient 50 portions."},
   stm:{t:"Une formule quotidienne de plantes et d'algue, en une seule gélule.",
     c:[['Curcuma',''],['Ginseng',''],['Astragale',''],['Resvératrol et quercétine','polyphénols'],['Astaxanthine',"issue d'algue"],['Chardon-Marie','']],b:[],u:"1 gélule par jour. 30 gélules par flacon."},
   bundle_stm_bao:{t:"Les deux essentiels réunis : une gélule de plantes et une boisson aux fibres.",
-    c:[['STM','curcuma, ginseng, astaxanthine'],['BAO+','baobab, prébiotiques, acérola']],b:[],u:"1 gélule de STM par jour. BAO+ dans un grand verre d'eau, en suivant l'étiquette."},
+    c:[['STM','curcuma, ginseng, astaxanthine'],['BAO+','7 fibres, vitamines C et B2']],b:[],u:"1 gélule de STM par jour. 1 mesure de BAO+ par jour dans 250 ml d'eau."},
   stm3d:{t:"Une formule concentrée de 821 mg, en une seule gélule.",
     c:[['NAD+',''],['Nicotinamide riboside','forme de vitamine B3'],['TMG',''],['Resvératrol',"extrait à 98 %"],['Glutathion',''],['Ginseng','']],b:[],u:"1 gélule par jour. Contient de la caféine."},
   omega:{t:"Des oméga-3 associés à l'olive et à la vitamine D3.",
@@ -319,10 +320,10 @@ const INFO={
 };
 const PACK_PRODUCTS={ventre_plat:['bao'],cortisol:['bundle_stm_bao','stm3d','stm','bao'],perte_poids:['pulse'],cellulite:['gen3']};
 const PACKS = {
-  ventre_plat:{pour:"tu veux te sentir plus légère et mieux manger au quotidien.",name:'Programme Ventre Plat',tagline:"Alimentation, exercices et bonnes habitudes",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire simple avec des repas rassasiants","Des exercices ciblés pour la sangle abdominale","BAO+ : fibres, prébiotiques, baobab, acérola et canneberge","Mes habitudes quotidiennes, mes conseils et le groupe de soutien"],
-    options:[{label:'3 mois, conseillé',sub:'3 BAO+',url:LINKS.bao_3,main:true,rec:true},{label:'1 mois',sub:'1 BAO+',url:LINKS.bao}]},
-  cortisol:{pour:"tu traverses une période chargée et tu veux reprendre un bon rythme.",name:'Programme Cortisol',tagline:"Repas simples et routine plus douce",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire avec des idées de repas simples","De petites habitudes pour souffler dans la journée","STM : curcuma, ginseng, resvératrol et astaxanthine","BAO+ : fibres, prébiotiques, baobab, acérola et canneberge","Mon accompagnement, mes conseils et le groupe de soutien"],
-    options:[{label:'3 mois, conseillé',sub:'3 BAO+ et 1 STM',url:LINKS.stm_bao_3mois,main:true,rec:true},{label:'1 mois',sub:'1 BAO+ et 1 STM',url:LINKS.stm_bao_1mois}]},
+  ventre_plat:{pour:"tu veux te sentir plus légère et mieux manger au quotidien.",name:'Programme Ventre Plat',tagline:"Alimentation, exercices et bonnes habitudes",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire simple avec des repas rassasiants","Des exercices ciblés pour la sangle abdominale","BAO+ : 7 fibres, acérola, vitamines C et B2","Mes habitudes quotidiennes, mes conseils et le groupe de soutien"],
+    options:[{label:'3 pots',sub:'Conseillé',url:LINKS.bao_3,main:true,rec:true},{label:'1 pot',sub:'Pour découvrir',url:LINKS.bao}]},
+  cortisol:{pour:"tu traverses une période chargée et tu veux reprendre un bon rythme.",name:'Programme Cortisol',tagline:"Repas simples et routine plus douce",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire avec des idées de repas simples","De petites habitudes pour souffler dans la journée","STM : curcuma, ginseng, resvératrol et astaxanthine","BAO+ : 7 fibres, acérola, vitamines C et B2","Mon accompagnement, mes conseils et le groupe de soutien"],
+    options:[{label:'3 BAO+ et 1 STM',sub:'Conseillé',url:LINKS.stm_bao_3mois,main:true,rec:true},{label:'1 BAO+ et 1 STM',sub:'Pour découvrir',url:LINKS.stm_bao_1mois}]},
   perte_poids:{pour:"tu veux perdre du poids avec de meilleures habitudes à table.",name:'Programme Perte de Poids',tagline:"Rééquilibrage alimentaire et recettes",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un rééquilibrage alimentaire avec plans de repas simples et recettes gourmandes","Un challenge de 30 jours avec accès à la communauté de challengers","Café Pulse : collagène marin, vitamines, chrome et ginseng rouge"],
     options:[{label:'Pack de 3',sub:'3 Café Pulse',url:LINKS.pulse_3,main:true},{label:'Pour découvrir',sub:'1 Café Pulse',url:LINKS.pulse}]},
   cellulite:{pour:"tu veux prendre soin de ta peau et de ta silhouette.",name:'Programme Cellulite',tagline:"Alimentation, peau et silhouette",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un rééquilibrage alimentaire avec plans de repas et recettes gourmandes","Un challenge de 30 jours avec accès à la communauté de challengers","Gen3 : 12 g de collagène par jour, avec vitamine C, zinc et biotine"],
@@ -446,7 +447,7 @@ function results(){
 function row(k,hide){const p=PRODUCTS[k];return `<button class="prow" data-product="${k}" ${hide?'hidden':''}>${thumb(k)}<span><b>${p.name}</b><span class="t">${LOOK[k][2]}</span></span>${chev}M9 5l7 7-7 7"/></svg></button>`}
 function sheetInfo(k){const f=INFO[k];return `<p>${f.t}</p><h3>Dedans</h3><dl class="comp">${f.c.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${f.b.length?`<h3>Ce que ça t'apporte</h3><ul class="inc">${f.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="use">${f.u}</p>`}
 function openProduct(k,fromList){const p=PRODUCTS[k];
-  openSheet(`${fromList?`<button class="listback" data-list>${chev}M15 5l-7 7 7 7"/></svg>Tous les produits</button>`:''}${hero(k)}<h2>${p.name}</h2>${sheetInfo(k)}<div class="cta ${p.bundleUrl?'duo buy':''}">${p.bundleUrl?`<a class="btn btn-line" ${ext(p.url)}>${p.label?`<span>1 mois<small>${p.label}</small></span>`:"À l'unité"}</a><a class="btn btn-green" ${ext(p.bundleUrl)}>${p.label?`<span>3 mois<small>${p.bundleLabel}</small></span>`:p.bundleLabel}</a>`:`<a class="btn btn-green" ${ext(p.url)}>Voir sur la boutique</a>`}</div>`)}
+  openSheet(`${fromList?`<button class="listback" data-list>${chev}M15 5l-7 7 7 7"/></svg>Tous les produits</button>`:''}${hero(k)}<h2>${p.name}</h2>${sheetInfo(k)}<div class="cta ${p.bundleUrl?'duo buy':''}">${p.bundleUrl?`<a class="btn btn-line" ${ext(p.url)}>${p.label?`<span>${p.label}<small>Pour découvrir</small></span>`:"À l'unité"}</a><a class="btn btn-green" ${ext(p.bundleUrl)}>${p.label?`<span>${p.bundleLabel}<small>Conseillé</small></span>`:p.bundleLabel}</a>`:`<a class="btn btn-green" ${ext(p.url)}>Voir sur la boutique</a>`}</div>`)}
 function openSheet(html){const d=$('#sheet');
   d.innerHTML=`<div class="sheet"><button class="x" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${html}</div>`;
   d.querySelector('.x').onclick=()=>d.close();if(!d.open)d.showModal();document.body.classList.add('locked');d.scrollTop=0}

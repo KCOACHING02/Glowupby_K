@@ -129,18 +129,18 @@ body.home{background:var(--bg)}
 .seg button{min-height:48px;border-radius:999px;font-size:1rem;font-weight:500;color:var(--soft);transition:background .2s,color .2s}
 .seg [aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 5px rgba(110,33,56,.16)}
 .cards{display:grid;gap:12px}
-.card{display:grid;grid-template-columns:minmax(0,1fr) 46%;align-items:center;min-height:216px;border-radius:26px;padding:20px 14px 20px 22px;text-align:left;width:100%;overflow:hidden;isolation:isolate;transition:transform .12s}
+.card{display:grid;grid-template-columns:minmax(0,1fr) 36%;align-items:center;min-height:168px;border-radius:26px;padding:18px 16px 18px 22px;text-align:left;width:100%;overflow:hidden;isolation:isolate;transition:transform .12s}
 .card:active{transform:scale(.985)}
 .card .tt{display:block;font-size:1.72rem;font-weight:500;letter-spacing:-.025em;line-height:1.12;color:var(--ink)}
-.card .st{display:block;color:var(--soft);line-height:1.35;margin:7px 0 16px;font-size:1.02rem}
+.card .st{display:block;color:var(--soft);line-height:1.35;margin:6px 0 14px;font-size:1.02rem}
 .card .go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--green);color:#fff;font-weight:600}
-.vis{display:flex;align-items:flex-end;justify-content:center;height:172px}
+.vis{display:flex;align-items:flex-end;justify-content:center;height:112px}
 .vis img{max-width:100%;max-height:100%;object-fit:contain;min-width:0}
 .vis img.cut{filter:drop-shadow(0 10px 12px rgba(110,33,56,.24))}.vis img.mul{mix-blend-mode:multiply}
 .vis.two img:first-child{height:80%;margin-right:-8%}.vis.two img{max-width:70%}.vis.two img:last-child{height:92%}
 .card.ask{background:var(--green);min-height:0;grid-template-columns:1fr;padding:24px 22px}.ask .tt{color:#fff}.ask .st{color:#F3D5D3}.ask .go{background:#fff;color:var(--green);justify-self:start}
 .mini{display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;margin-top:20px}.mini>*{min-height:44px;display:inline-flex;align-items:center;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:.95rem}
-.hero2{border-radius:26px;height:240px;display:grid;place-items:center;isolation:isolate;margin-bottom:18px}.hero2 .vis{height:186px;width:78%}.vis img.bleed{max-width:none;height:100%;margin-right:-34px}.thumb img.bleed,.hero2 img.bleed{max-width:100%;margin:0}
+.hero2{border-radius:26px;height:164px;display:grid;place-items:center;isolation:isolate;margin-bottom:18px}.hero2 .vis{height:120px;width:60%}.vis img.bleed{max-width:none;height:100%;margin-right:-34px}.thumb img.bleed,.hero2 img.bleed{max-width:100%;margin:0}
 .vis.three img{max-width:44%}.vis.three img:first-child{height:80%;margin-right:-6%}.vis.three img:nth-child(2){height:92%;margin-right:-8%;z-index:1}.vis.three img:last-child{height:78%}.vis img.wide{max-width:112%}
 .buy.n2{grid-template-columns:1fr 1fr}.buy.n3{grid-template-columns:repeat(3,1fr)}
 .thumb{border-radius:16px;height:72px;width:72px;display:grid;place-items:center;isolation:isolate;overflow:hidden}.thumb .vis{height:56px;width:60px}
@@ -221,7 +221,7 @@ dialog[open]{animation:up .25s ease-out}
 .sheet>.pic{height:210px;margin-bottom:20px}
 .sheet h2{font-size:1.6rem}
 .prog.in{border:0;padding:6px 0 0;margin:0}.prog.in .prog-top{padding-right:44px}.sheet .cta{position:sticky;bottom:0;background:var(--bg);padding:12px 0}.sheet>p{color:var(--soft);margin:10px 0 22px}
-.sheet .x{position:absolute;right:22px;top:18px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1}
+.card{column-gap:12px}h3.ded{margin:26px 0 8px}.caut+.caut{margin-top:0;border-top:0}.sheet .buy .btn.q{font-size:1.3rem}.sheet .x{position:sticky;top:14px;margin:0 0 -44px auto;box-shadow:0 2px 10px rgba(110,33,56,.14);width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:4}
 @media(min-width:700px){.block{padding-top:64px}h2{font-size:2.1rem}dialog{margin:auto;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -234,7 +234,7 @@ dialog[open]{animation:up .25s ease-out}
   <div class="cards" id="paneP" role="tabpanel" aria-labelledby="tabP"></div>
   <div class="cards" id="paneK" role="tabpanel" aria-labelledby="tabK" hidden></div>
   <div class="cards" id="paneG" role="tabpanel" aria-labelledby="tabG" hidden></div>
-  <nav class="mini"><button data-proof>Avant / après</button><a data-link="message">M'écrire</a><button data-info>Infos santé</button></nav>
+  <nav class="mini"><button data-proof>Avant / après</button><a data-link="message">M'écrire</a><button data-info>À savoir</button></nav>
 </div></main>
 
 <main id="quiz" hidden>
@@ -276,14 +276,14 @@ const LINKS = {
 };
 /* ============================================================ */
 
-const lot=(n,u,main)=>({l:n>1?n+' pots':'1 pot',u,main});
+const lot=(n,u,main)=>({l:'×'+n,u,main});
 const PRODUCTS = {
   gen3:{name:'Collagène Gen3',opts:[lot(1,LINKS.gen3),lot(2,LINKS.gen3_2),lot(3,LINKS.gen3_3,true)]},
-  pulse:{name:'Café Pulse',opts:[{l:'1 paquet',u:LINKS.pulse},{l:'3 paquets',u:LINKS.pulse_3,main:true}]},
+  pulse:{name:'Café Pulse',opts:[{l:'×1',u:LINKS.pulse},{l:'×3',u:LINKS.pulse_3,main:true}]},
   bao:{name:'BAO+',opts:[lot(1,LINKS.bao),lot(3,LINKS.bao_3,true)]},
-  stm:{name:'STM',opts:[{l:'1 flacon',u:LINKS.stm},{l:'3 flacons',u:LINKS.stm_3,main:true}]},
-  stm3d:{name:'STM 3D+',opts:[{l:'1 flacon',u:LINKS.stm3d},{l:'3 flacons',u:LINKS.stm3d_3,main:true}]},
-  omega:{name:'STM Omega',opts:[{l:'1 flacon',u:LINKS.omega},{l:'3 flacons',u:LINKS.omega_3,main:true}]},
+  stm:{name:'STM',opts:[{l:'×1',u:LINKS.stm},{l:'×3',u:LINKS.stm_3,main:true}]},
+  stm3d:{name:'STM 3D+',opts:[{l:'×1',u:LINKS.stm3d},{l:'×3',u:LINKS.stm3d_3,main:true}]},
+  omega:{name:'STM Omega',opts:[{l:'×1',u:LINKS.omega},{l:'×3',u:LINKS.omega_3,main:true}]},
   // packs
   bundle_stm_bao:{name:'BAO+ et STM',opts:[{l:'1 BAO+ et 1 STM',u:LINKS.stm_bao_1mois},{l:'3 BAO+ et 1 STM',u:LINKS.stm_bao_3mois,main:true}]},
   pk_gen3:{name:'BAO+ et Gen3',opts:[{l:'3 BAO+ et 3 Gen3',u:LINKS.bao3_gen3x3,main:true},{l:'4 BAO+ et 4 Gen3',u:LINKS.bao4_gen3x4}]},
@@ -300,69 +300,69 @@ const I={bao:im('data:image/webp;base64,UklGRmRTAABXRUJQVlA4WAoAAAAQAAAAJQEASQEA
 const G={peach:'linear-gradient(145deg,#FFDFCC,#F9C9C1)',sand:'linear-gradient(145deg,#FFE9CC,#F8D6B4)',rose:'linear-gradient(145deg,#FBDDE2,#F5C6D0)',lilac:'linear-gradient(145deg,#F1E1F1,#E6CDE3)'};
 const vis=a=>`<span class="vis ${a.length>2?'three':a.length>1?'two':''}">${a.map(k=>I[k]).join('')}</span>`;
 const LOOK={ // visuel, fond, phrase courte
-  gen3:[['gen3'],G.peach,'12 g de collagène, vitamine C, zinc et biotine'],pulse:[['pulse'],G.sand,'Collagène marin, vitamines et antioxydants'],bao:[['bao'],G.rose,'7 fibres, vitamines C et B2'],
-  stm:[['stm'],G.lilac,'14 plantes et algues en une gélule'],bundle_stm_bao:[['stm','bao'],G.peach,'Fibres et plantes'],stm3d:[['stm3d'],G.sand,'NAD+, resvératrol et ginseng'],omega:[['omega'],G.rose,'Oméga-3, vitamine D3 et olive'],pk_gen3:[['gen3','bao'],G.rose,'Collagène, fibres et vitamines'],pk_pulse:[['pulse','gen3'],G.peach,'Collagène, vitamines et minéraux'],pk_trio2:[['gen3','bao','pulse'],G.lilac,'Collagène, fibres et vitamines'],pk_omega:[['omega','bao'],G.sand,'Oméga-3, vitamine D3 et fibres'],pk_3d:[['stm3d','stm'],G.lilac,'Deux gélules complémentaires'],pk_trio:[['stm3d','stm','omega'],G.peach,'Les trois formules STM'],peau:[['peau'],G.sand,'Nettoyant, sérum, crèmes jour et nuit'],
-  ventre_plat:[['bao'],G.rose,'Alimentation et exercices'],cortisol:[['stm','bao'],G.lilac,'Repas simples, routine douce'],perte_poids:[['pulse'],G.sand,'Rééquilibrage et recettes'],cellulite:[['gen3'],G.peach,'Alimentation et peau']};
+  gen3:[['gen3'],G.peach,"Pour une belle peau, de beaux cheveux et de beaux ongles"],pulse:[['pulse'],G.sand,"Pour une belle peau et de l'énergie dès le matin"],bao:[['bao'],G.rose,"Pour ton équilibre intestinal et ta vitalité"],
+  stm:[['stm'],G.lilac,"Pour garder la forme et mieux résister au stress"],bundle_stm_bao:[['stm','bao'],G.peach,"Contre le stress et pour ton équilibre intestinal"],stm3d:[['stm3d'],G.sand,"Pour ton énergie et ta vitalité"],omega:[['omega'],G.rose,"Pour ton cœur, ton cerveau et tes défenses"],pk_gen3:[['gen3','bao'],G.rose,"Pour ta peau, tes cheveux et ton équilibre intestinal"],pk_pulse:[['pulse','gen3'],G.peach,"Le duo belle peau et énergie"],pk_trio2:[['gen3','bao','pulse'],G.lilac,"Pour ta peau, ton énergie et ton équilibre intestinal"],pk_omega:[['omega','bao'],G.sand,"Pour ton cœur, tes défenses et ton équilibre intestinal"],pk_3d:[['stm3d','stm'],G.lilac,"Pour ton énergie et mieux résister au stress"],pk_trio:[['stm3d','stm','omega'],G.peach,"Pour ton énergie, ton cœur et ton cerveau"],peau:[['peau'],G.sand,"Pour une peau nette, hydratée et lumineuse"],
+  ventre_plat:[['bao'],G.rose,"28 jours pour t'aider à retrouver un ventre plat"],cortisol:[['stm','bao'],G.lilac,"30 jours pour apprendre à réguler ton stress"],perte_poids:[['pulse'],G.sand,"30 jours pour perdre du poids sans te priver"],cellulite:[['gen3'],G.peach,"30 jours pour une peau plus belle et une silhouette plus tonique"]};
 const hero=k=>`<div class="hero2" style="background:${LOOK[k][1]}">${vis(LOOK[k][0])}</div>`;
 const thumb=k=>`<span class="thumb" style="background:${LOOK[k][1]}">${vis(LOOK[k][0])}</span>`;
 const card=(k,name,attr)=>`<button class="card" ${attr}="${k}" style="background:${LOOK[k][1]}"><span><span class="tt">${name}</span><span class="st">${LOOK[k][2]}</span><span class="go">Voir</span></span>${vis(LOOK[k][0])}</button>`;
 /* Fiches : composition = fiches officielles JIFU ; bienfaits = formulations autorisées dans l'Union européenne.
    Ne pas ajouter de promesse santé ici sans vérifier qu'elle est autorisée et que la dose suffit. */
 const INFO={
-  gen3:{t:"Un complexe beauté complet, bien plus qu'un simple collagène. Goût framboise.",
-    c:[['Collagène bovin et marin','12 075 mg'],['Zinc','60 % des besoins'],['Biotine','70 % des besoins'],['Vitamine C','19 % des besoins'],['Vitamines B6 et B12','71 et 72 % des besoins'],['Vitamines B3 et B5','38 et 33 % des besoins'],['L-cystéine','250 mg'],['Élastine, grenade, myrtille, rose','']],
+  gen3:{t:"Ta routine beauté de l'intérieur : peau, cheveux et ongles. Goût framboise.",
+    c:[['Collagène bovin et marin','12 075 mg'],['L-cystéine','250 mg'],['Vitamines C, B3, B5, B6 et B12',''],['Zinc et biotine',''],['Élastine, grenade, myrtille et rose','']],
     b:["La vitamine C contribue à la formation normale de collagène pour la peau","Le zinc et la biotine contribuent au maintien d'une peau et de cheveux normaux","Le zinc contribue au maintien d'ongles normaux","Les vitamines B3, B5, B6 et B12 contribuent à réduire la fatigue"],
-    u:"1 dose par jour dans 250 ml d'eau. Un pot contient 15 portions. Contient du poisson.",
-    p:"Déconseillé aux femmes enceintes ou allaitantes, aux enfants et aux adolescents, et en cas de calculs rénaux ou de maladie rénale. Demande l'avis de ton médecin si tu es diabétique, prédiabétique ou asthmatique, si tu prends un anticoagulant de type antivitamine K, ou si ton apport en sodium, potassium ou calcium est contrôlé. Évite de prendre un autre complément contenant du zinc en même temps. Avant une prise de sang, signale que tu prends de la biotine."},
-  pulse:{t:"26 actifs réunis dans un seul sachet : collagène, vitamines, minéraux, plantes et antioxydants.",
-    c:[['Collagène marin','1 350 mg'],['Vitamine A','31 % des besoins'],['Vitamine E','17 % des besoins'],['Vitamines B3, B6 et B12','12 à 14 % des besoins'],['Zinc et chrome','15 % des besoins'],['Ginseng rouge, cordyceps, reishi','500 mg'],['Inuline (fibres)','850 mg']],
-    b:["La vitamine A et le zinc contribuent au maintien d'une peau normale","La vitamine E et le zinc contribuent à protéger les cellules du stress oxydatif","Le chrome contribue au métabolisme normal des glucides, lipides et protéines"],
-    u:"1 sachet par jour dans 120 à 150 ml d'eau chaude. 10 sachets par paquet : 1 paquet dure 10 jours, 3 paquets durent 30 jours. Dosages donnés pour 1 sachet. Contient de la caféine et du poisson.",
-    p:"Déconseillé avant 18 ans, pendant la grossesse et l'allaitement. Demande l'avis de ton médecin si tu prends un médicament ou si tu es sous surveillance médicale. Ne dépasse pas 2 sachets par jour. Peut contenir des traces de lait ou de soja. Contient du zinc : si tu prends aussi le Gen3, espace les deux dans la journée."},
-  bao:{t:"7 fibres différentes, de l'acérola et des vitamines en une boisson. Goût orange-pamplemousse.",
-    c:[['Fibres de baobab','600 mg'],['Fructo-oligosaccharides (FOS)','570 mg'],['Glucomannane de konjac','550 mg'],['Inuline','500 mg'],['Fibres d\'acacia, de pomme et d\'agrumes','560 mg'],['Vitamine B2','71 % des besoins'],['Vitamine C','64 % des besoins'],['Lactobacillus acidophilus tyndallisé','3 milliards']],
+    u:"1 dose par jour dans 250 ml d'eau. ×1 pour 15 jours, ×2 pour 30 jours. Contient du poisson.",
+    p:"Pour les adultes, hors grossesse et allaitement. À éviter si tu as des calculs ou une maladie des reins. Tu es diabétique, prédiabétique ou asthmatique, tu prends un anticoagulant ou tu surveilles ton sodium, ton potassium ou ton calcium ? Demande d'abord l'avis de ton médecin. Prends-le à un autre moment que tes autres compléments au zinc. Et si tu fais une prise de sang, précise que tu prends de la biotine."},
+  pulse:{t:"Ton café du matin qui prend soin de ta peau et te donne de l'énergie.",
+    c:[['Collagène marin','1 350 mg'],['Inuline (fibres)','850 mg'],['Ginseng rouge, cordyceps et reishi','500 mg'],['Vitamines A, E, B3, B6 et B12',''],['Zinc, manganèse et chrome',''],['Myrtille, griotte et curcuma','']],
+    b:["La vitamine A et le zinc contribuent au maintien d'une peau normale","Le ginseng rouge soutient le tonus et la vitalité","Le chrome contribue au maintien d'une glycémie normale","La vitamine E contribue à protéger les cellules du stress oxydatif"],
+    u:"1 sachet par jour dans 120 à 150 ml d'eau chaude. ×1 pour 10 jours, ×3 pour 30 jours. Contient de la caféine et du poisson.",
+    p:"Pour les adultes, hors grossesse et allaitement. Un traitement, un souci de santé ou un doute ? Demande l'avis de ton médecin. Traces possibles de lait ou de soja. Si tu prends aussi le Gen3, espace les deux dans la journée."},
+  bao:{t:"Un verre par jour pour ton équilibre intestinal et moins de fatigue. Goût orange-pamplemousse.",
+    c:[['7 fibres, dont le baobab','2 780 mg'],['Lactobacillus acidophilus tyndallisé','3 milliards'],['Acérola, source de vitamine C',''],['Vitamine B2',''],['Cranberry','']],
     b:["Les vitamines B2 et C contribuent à réduire la fatigue","La vitamine C contribue au fonctionnement normal du système immunitaire","La vitamine B2 contribue au maintien d'une peau normale"],
-    u:"1 mesure (5 g) par jour dans 250 ml d'eau ou de jus. Un pot contient 50 portions.",
-    p:"Ne dépasse pas 1 mesure par jour. Tenir hors de portée des enfants. En cas de grossesse, d'allaitement ou de traitement, demande l'avis de ton médecin."},
-  stm:{t:"14 plantes et algues réunies dans une seule gélule. Végétarien et sans gluten.",
-    c:[['Ashwagandha et basilic sacré',''],['Ginseng et astragale',''],['Curcuma et gingembre','avec poivre noir'],['Romarin, chardon-Marie, gotu kola',''],['Resvératrol et quercétine','extraits à 98 % et 95 %'],['Spiruline et astaxanthine','issues d\'algues']],b:[],
-    u:"1 gélule par jour, de préférence le matin. 30 gélules par flacon.",
-    p:"Demande l'avis d'un professionnel de santé avant d'en prendre si tu as moins de 18 ans, si tu es enceinte, si tu allaites, si tu as un problème de santé ou si tu prends un médicament. Ne dépasse pas 1 gélule par jour."},
-  bundle_stm_bao:{of:['stm','bao'],t:"Une gélule de plantes et une boisson aux fibres, à associer chaque jour.",
-    c:[['STM','14 plantes et algues'],['BAO+','7 fibres, vitamines C et B2']],b:["Les vitamines B2 et C du BAO+ contribuent à réduire la fatigue"],u:"1 gélule de STM par jour. 1 mesure de BAO+ par jour dans 250 ml d'eau."},
-  pk_gen3:{of:['gen3','bao'],t:"Le collagène et les fibres réunis, avec leurs vitamines.",
+    u:"1 mesure par jour dans 250 ml d'eau ou de jus. ×1 pour 50 jours.",
+    p:"1 mesure par jour suffit. À garder hors de portée des enfants. Grossesse, allaitement, traitement ou doute ? Demande l'avis de ton médecin."},
+  stm:{t:"Une gélule par jour pour garder la forme et mieux résister au stress.",
+    c:[['Ashwagandha et basilic sacré',''],['Ginseng et astragale',''],['Curcuma et gingembre','avec poivre noir'],['Romarin, chardon-Marie, gotu kola',''],['Resvératrol et quercétine','extraits à 98 % et 95 %'],['Spiruline et astaxanthine','issues d\'algues']],b:["L'ashwagandha aide à mieux résister au stress","Le ginseng soutient le tonus et la vitalité","Le gingembre facilite la digestion"],
+    u:"1 gélule par jour, de préférence le matin. ×1 pour 30 jours.",
+    p:"1 gélule par jour suffit. Moins de 18 ans, grossesse, allaitement, traitement ou souci de santé ? Demande d'abord l'avis de ton médecin."},
+  bundle_stm_bao:{of:['stm','bao'],t:"Mieux résister au stress et prendre soin de ton équilibre intestinal.",
+    c:[['STM','14 plantes et algues'],['BAO+','7 fibres, vitamines C et B2']],b:["L'ashwagandha du STM aide à mieux résister au stress","Les vitamines B2 et C du BAO+ contribuent à réduire la fatigue","La vitamine C contribue au fonctionnement normal du système immunitaire"],u:"1 gélule de STM par jour. 1 mesure de BAO+ par jour dans 250 ml d'eau."},
+  pk_gen3:{of:['gen3','bao'],t:"Prends soin de ta peau, de tes cheveux et de ton équilibre intestinal en même temps.",
     c:[['Gen3','12 g de collagène, zinc, biotine'],['BAO+','7 fibres, vitamines C et B2']],b:["La vitamine C contribue à la formation normale de collagène pour la peau","Le zinc et la biotine du Gen3 contribuent au maintien d'une peau et de cheveux normaux","Les vitamines B et C contribuent à réduire la fatigue"],u:"1 dose de Gen3 et 1 mesure de BAO+ par jour, chacune dans 250 ml d'eau."},
-  pk_pulse:{of:['gen3','pulse'],t:"Un pot de Gen3 et un paquet de Café Pulse.",
-    c:[['Gen3','12 g de collagène, zinc, biotine'],['Café Pulse','collagène marin, vitamines, plantes']],b:["La vitamine C du Gen3 contribue à la formation normale de collagène pour la peau","Le zinc et la biotine contribuent au maintien d'une peau et de cheveux normaux","Les vitamines B3, B5, B6 et B12 du Gen3 contribuent à réduire la fatigue"],u:"1 mesure de Gen3 et 1 sachet de Café Pulse par jour. Les deux contiennent du zinc, soit 7,5 mg par jour au total : prends-les à deux moments différents de la journée, et n'ajoute pas d'autre complément au zinc. Contient de la caféine et du poisson."},
-  pk_trio2:{of:['gen3','pulse','bao'],t:"Un pot de Gen3, un paquet de Café Pulse et un pot de BAO+.",
-    c:[['Gen3','12 g de collagène, zinc, biotine'],['Café Pulse','collagène marin, vitamines, plantes'],['BAO+','7 fibres, vitamines C et B2']],b:["La vitamine C contribue à la formation normale de collagène pour la peau","Le zinc et la biotine contribuent au maintien d'une peau et de cheveux normaux","Les vitamines B et C contribuent à réduire la fatigue"],u:"1 mesure de Gen3 et 1 sachet de Café Pulse par jour. Les deux contiennent du zinc, soit 7,5 mg par jour au total : prends-les à deux moments différents de la journée, et n'ajoute pas d'autre complément au zinc. Contient de la caféine et du poisson."},
-  pk_omega:{of:['omega','bao'],t:"Trois pots de BAO+ et un flacon d'oméga-3.",
+  pk_pulse:{of:['gen3','pulse'],t:"Le duo pour une belle peau, de beaux cheveux et de l'énergie.",
+    c:[['Gen3 ×1','12 g de collagène, zinc, biotine'],['Café Pulse ×1','collagène marin, vitamines, plantes']],b:["La vitamine C du Gen3 contribue à la formation normale de collagène pour la peau","Le zinc et la biotine contribuent au maintien d'une peau et de cheveux normaux","Les vitamines B3, B5, B6 et B12 du Gen3 contribuent à réduire la fatigue"],u:"1 mesure de Gen3 et 1 sachet de Café Pulse par jour. Prends-les à deux moments différents, par exemple le café le matin et le collagène le soir. Contient de la caféine et du poisson."},
+  pk_trio2:{of:['gen3','pulse','bao'],t:"Le trio complet : belle peau, énergie et équilibre intestinal.",
+    c:[['Gen3 ×1','12 g de collagène, zinc, biotine'],['Café Pulse ×1','collagène marin, vitamines, plantes'],['BAO+ ×1','7 fibres, vitamines C et B2']],b:["La vitamine C contribue à la formation normale de collagène pour la peau","Le zinc et la biotine contribuent au maintien d'une peau et de cheveux normaux","Les vitamines B et C contribuent à réduire la fatigue"],u:"1 mesure de Gen3 et 1 sachet de Café Pulse par jour. Prends-les à deux moments différents, par exemple le café le matin et le collagène le soir. Contient de la caféine et du poisson."},
+  pk_omega:{of:['omega','bao'],t:"Prends soin de ton cœur, de tes défenses et de ton équilibre intestinal.",
     c:[['BAO+','7 fibres, vitamines C et B2'],['STM Omega','oméga-3, vitamine D3, olive']],b:["L'EPA et le DHA contribuent à une fonction cardiaque normale","Les vitamines C et D contribuent au fonctionnement normal du système immunitaire"],u:"1 mesure de BAO+ par jour dans 250 ml d'eau. 2 capsules de STM Omega par jour avec de l'eau. Contient du poisson."},
-  pk_3d:{of:['stm','stm3d'],t:"Les deux formules en gélules de la gamme STM.",
-    c:[['STM','14 plantes et algues'],['STM 3D+','NAD+, resvératrol, ginseng']],b:[],u:"1 gélule de chaque par jour. STM 3D+ contient de la caféine."},
-  pk_trio:{of:['stm','stm3d','omega'],t:"Toute la gamme STM en un seul pack.",
-    c:[['STM','14 plantes et algues'],['STM 3D+','NAD+, resvératrol, ginseng'],['STM Omega','oméga-3, vitamine D3, olive']],b:["L'EPA et le DHA contribuent à une fonction cardiaque normale","La vitamine D contribue au fonctionnement normal du système immunitaire"],u:"1 gélule de STM et 1 de STM 3D+ par jour, 2 capsules de STM Omega. Contient de la caféine et du poisson."},
-  peau:{t:"La routine visage complète STM SKIN, du matin au soir.",
-    c:[['Nettoyant doux','matin et soir'],['Sérum aux peptides',"avant la crème"],['Crème de jour hydratante','le matin'],['Crème de nuit','le soir']],b:[],u:"Suis les conseils indiqués sur chaque produit.",
-    p:"Produits cosmétiques, pour usage externe. Évite le contact avec les yeux. Si ta peau est sensible ou allergique, lis la liste des ingrédients et teste d'abord sur une petite zone."},
-  stm3d:{t:"Une formule de 821 mg en une seule gélule. Végétarien, sans lactose et sans gluten.",
-    c:[['NAD+',''],['Nicotinamide riboside','forme de vitamine B3'],['TMG',''],['Resvératrol',"extrait à 98 %"],['Glutathion',''],['Ginseng','']],b:[],u:"1 gélule par jour, de préférence le matin, avec ou sans repas. 30 gélules par flacon. Contient de la caféine.",
-    p:"Contient de la caféine. Demande l'avis d'un professionnel de santé avant d'en prendre si tu as moins de 18 ans, si tu es enceinte, si tu allaites, si tu as un problème de santé ou si tu prends un médicament. Ne dépasse pas 1 gélule par jour."},
-  omega:{t:"Des oméga-3 associés à l'olive et à la vitamine D3.",
+  pk_3d:{of:['stm','stm3d'],t:"Le duo pour garder ton énergie et mieux résister au stress.",
+    c:[['STM','14 plantes et algues'],['STM 3D+','NAD+, resvératrol, ginseng']],b:["L'ashwagandha aide à mieux résister au stress","Le ginseng soutient le tonus et la vitalité"],u:"1 gélule de chaque par jour. STM 3D+ contient de la caféine."},
+  pk_trio:{of:['stm','stm3d','omega'],t:"Le trio pour ton énergie, ton cœur et ton cerveau.",
+    c:[['STM','14 plantes et algues'],['STM 3D+','NAD+, resvératrol, ginseng'],['STM Omega','oméga-3, vitamine D3, olive']],b:["Le ginseng soutient le tonus et la vitalité","L'EPA et le DHA contribuent à une fonction cardiaque normale","Le DHA contribue au fonctionnement normal du cerveau"],u:"1 gélule de STM et 1 de STM 3D+ par jour, 2 capsules de STM Omega. Contient de la caféine et du poisson."},
+  peau:{t:"Une routine complète pour une peau nette, hydratée et lumineuse, du matin au soir.",
+    c:[['Nettoyant doux','matin et soir'],['Sérum aux peptides',"avant la crème"],['Crème de jour hydratante','le matin'],['Crème de nuit','le soir']],b:["Une peau nettoyée en douceur","Une peau hydratée toute la journée","Un teint plus lumineux"],u:"Suis les conseils indiqués sur chaque produit.",
+    p:"Pour usage externe, en évitant les yeux. Peau sensible ou allergique ? Regarde la liste des ingrédients et teste d'abord sur une petite zone."},
+  stm3d:{t:"Une gélule le matin pour ton énergie et ta vitalité.",
+    c:[['NAD+',''],['Nicotinamide riboside','forme de vitamine B3'],['TMG',''],['Resvératrol',"extrait à 98 %"],['Glutathion',''],['Ginseng','']],b:["Le ginseng soutient le tonus et la vitalité"],u:"1 gélule par jour, de préférence le matin, avec ou sans repas. ×1 pour 30 jours. Contient de la caféine.",
+    p:"1 gélule par jour suffit. Moins de 18 ans, grossesse, allaitement, traitement ou souci de santé ? Demande d'abord l'avis de ton médecin."},
+  omega:{t:"Deux capsules par jour pour prendre soin de ton cœur, de ton cerveau et de tes défenses.",
     c:[['Oméga-3','1 370 mg'],['dont EPA et DHA','1 278 mg'],['Vitamine D3','25 µg'],["Huile d'olive extra vierge",'380 mg'],['Olivier, fruits et feuilles','49,5 mg'],['Argousier et cynorrhodon','120 mg']],
     b:["L'EPA et le DHA contribuent à une fonction cardiaque normale","Le DHA contribue au fonctionnement normal du cerveau","La vitamine D contribue au fonctionnement normal du système immunitaire, des os et des muscles"],
-    u:"2 capsules par jour avec de l'eau, avec ou sans repas. 60 capsules par flacon. Contient du poisson et de la gélatine bovine.",
-    p:"Ne pas utiliser pendant la grossesse ou l'allaitement. Ne dépasse pas 2 capsules par jour. Tenir hors de portée des enfants. Si tu as un problème de santé ou si tu prends un médicament, demande l'avis de ton médecin."},
+    u:"2 capsules par jour avec de l'eau, avec ou sans repas. ×1 pour 30 jours. Contient du poisson et de la gélatine bovine.",
+    p:"Hors grossesse et allaitement. 2 capsules par jour suffisent. À garder hors de portée des enfants. Un traitement, un souci de santé ou un doute ? Demande l'avis de ton médecin."},
 };
 const PACKS = {
-  ventre_plat:{pour:"tu veux te sentir plus légère et mieux manger au quotidien.",name:'Programme Ventre Plat',tagline:"Alimentation, exercices et bonnes habitudes",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire simple avec des repas rassasiants","Des exercices ciblés pour la sangle abdominale","BAO+ : 7 fibres, acérola, vitamines C et B2","Mes habitudes quotidiennes, mes conseils et le groupe de soutien"],
-    options:[{label:'3 pots',sub:'Conseillé',url:LINKS.bao_3,main:true,rec:true},{label:'1 pot',sub:'Pour découvrir',url:LINKS.bao}]},
-  cortisol:{pour:"tu traverses une période chargée et tu veux reprendre un bon rythme.",name:'Programme Cortisol',tagline:"Repas simples et routine plus douce",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire avec des idées de repas simples","De petites habitudes pour souffler dans la journée","STM : 14 plantes et algues, dont curcuma et ginseng","BAO+ : 7 fibres, acérola, vitamines C et B2","Mon accompagnement, mes conseils et le groupe de soutien"],
-    options:[{label:'3 BAO+ et 1 STM',sub:'Conseillé',url:LINKS.stm_bao_3mois,main:true,rec:true},{label:'1 BAO+ et 1 STM',sub:'Pour découvrir',url:LINKS.stm_bao_1mois}]},
-  perte_poids:{pour:"tu veux perdre du poids avec de meilleures habitudes à table.",name:'Programme Perte de Poids',tagline:"Rééquilibrage alimentaire et recettes",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un rééquilibrage alimentaire avec plans de repas simples et recettes gourmandes","Un challenge de 30 jours avec accès à la communauté de challengers","Café Pulse : collagène marin, vitamines, chrome et ginseng rouge, 1 sachet par jour"],
-    options:[{label:'3 Café Pulse',sub:'Pour 30 jours',url:LINKS.pulse_3,main:true},{label:'1 Café Pulse',sub:'Pour 10 jours',url:LINKS.pulse}]},
-  cellulite:{pour:"tu veux prendre soin de ta peau et de ta silhouette.",name:'Programme Cellulite',tagline:"Alimentation, peau et silhouette",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un rééquilibrage alimentaire avec plans de repas et recettes gourmandes","Un challenge de 30 jours avec accès à la communauté de challengers","Gen3 : 12 g de collagène par jour, avec vitamine C, zinc et biotine"],
-    options:[{label:'Pack de 2',sub:'2 Gen3 Collagène',url:LINKS.gen3_2,main:true},{label:'Pour découvrir',sub:'1 Gen3 Collagène',url:LINKS.gen3}]},
+  ventre_plat:{pour:"tu veux te sentir plus légère et mieux manger au quotidien.",name:'Programme Ventre Plat',tagline:"28 jours pour t'aider à retrouver un ventre plat",gains:["Un ventre plus plat, avec les bons repas et les bons exercices","Des abdos plus toniques","Des habitudes simples que tu gardes après"],detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire simple avec des repas rassasiants","Des exercices ciblés pour la sangle abdominale","BAO+ : 7 fibres, acérola, vitamines C et B2","Mes habitudes quotidiennes, mes conseils et le groupe de soutien"],
+    options:[{label:'BAO+ ×3',sub:'Conseillé',url:LINKS.bao_3,main:true,rec:true},{label:'BAO+ ×1',sub:'Pour découvrir',url:LINKS.bao}]},
+  cortisol:{pour:"tu traverses une période chargée et tu veux reprendre un bon rythme.",name:'Programme Cortisol',tagline:"30 jours pour apprendre à réguler ton stress",gains:["Apprendre à faire redescendre la pression","Retrouver un rythme plus calme et de vraies pauses","Remettre de l'énergie dans tes journées"],detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire avec des idées de repas simples","De petites habitudes pour souffler dans la journée","STM : 14 plantes et algues, dont curcuma et ginseng","BAO+ : 7 fibres, acérola, vitamines C et B2","Mon accompagnement, mes conseils et le groupe de soutien"],
+    options:[{label:'Conseillé',sub:'3 BAO+ et 1 STM',url:LINKS.stm_bao_3mois,main:true,rec:true},{label:'Pour découvrir',sub:'1 BAO+ et 1 STM',url:LINKS.stm_bao_1mois}]},
+  perte_poids:{pour:"tu veux perdre du poids avec de meilleures habitudes à table.",name:'Programme Perte de Poids',tagline:"30 jours pour perdre du poids sans te priver",gains:["Perdre du poids en mangeant mieux, à ton rythme","Moins grignoter, avec des repas qui calent","Rester motivée grâce au groupe"],detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un rééquilibrage alimentaire avec plans de repas simples et recettes gourmandes","Un challenge de 30 jours avec accès à la communauté de challengers","Café Pulse : collagène marin, vitamines, chrome et ginseng rouge, 1 sachet par jour"],
+    options:[{label:'Café Pulse ×3',sub:'Pour 30 jours',url:LINKS.pulse_3,main:true},{label:'Café Pulse ×1',sub:'Pour 10 jours',url:LINKS.pulse}]},
+  cellulite:{pour:"tu veux prendre soin de ta peau et de ta silhouette.",name:'Programme Cellulite',tagline:"30 jours pour une peau plus belle et une silhouette plus tonique",gains:["Prendre soin de ta peau de l'intérieur","Tonifier ta silhouette","Reprendre confiance dans ton corps"],detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un rééquilibrage alimentaire avec plans de repas et recettes gourmandes","Un challenge de 30 jours avec accès à la communauté de challengers","Gen3 : 12 g de collagène par jour, avec vitamine C, zinc et biotine"],
+    options:[{label:'Gen3 ×2',sub:'Pour 30 jours',url:LINKS.gen3_2,main:true},{label:'Gen3 ×1',sub:'Pour 15 jours',url:LINKS.gen3}]},
 };
 
 const O=a=>a.map(v=>[v,v]);
@@ -464,7 +464,7 @@ function recommend(){
 function buy(p){return `<div class="cta buy ${p.options.length>1?'duo':''}">${[...p.options].reverse().map(o=>`<a class="btn ${o.main?'btn-green':'btn-line'}" ${ext(o.url)}><span>${o.label}<small>${o.sub}</small></span></a>`).join('')}</div>`}
 function progCard(k,first){const p=PACKS[k];return `<article class="prog ${first?'first':''}">
   <div class="prog-top">${hero(k)}<div><h3>${p.name}</h3><p>${p.tagline}</p></div></div><p class="for"><b>Pour toi si</b> ${p.pour}</p>
-  <details ${first?'open':''}><summary>Ce qui est inclus ${chev}M6 9l6 6 6-6"/></svg></summary><ul class="inc">${p.includes.map(i=>`<li>${i}</li>`).join('')}</ul></details>${caution(LOOK[k][0])}
+  <h3 class="ded">Ce que tu vas y gagner</h3><ul class="inc">${p.gains.map(i=>`<li>${i}</li>`).join('')}</ul><details><summary>Ce qui est inclus ${chev}M6 9l6 6 6-6"/></svg></summary><ul class="inc">${p.includes.map(i=>`<li>${i}</li>`).join('')}</ul></details>${caution(LOOK[k][0])}
 ${first==='res'?'':buy(p)}</article>`}
 function results(){
   const main=recommend(),needs=NEEDS.filter(n=>(A.needs||[]).includes(n[0])).map(n=>n[1].split(',')[0]).join(', ');
@@ -476,10 +476,10 @@ function results(){
   <div class="foot" style="margin-top:28px"><div class="wrap">${LEGAL}</div></div><div class="qnav">${`<div class="wrap">${buy(PACKS[main[0]])}</div>`}</div>`;
 }
 function row(k,hide){const p=PRODUCTS[k];return `<button class="prow" data-product="${k}" ${hide?'hidden':''}>${thumb(k)}<span><b>${p.name}</b><span class="t">${LOOK[k][2]}</span></span>${chev}M9 5l7 7-7 7"/></svg></button>`}
-const caution=ks=>`<details class="caut"><summary>Précautions à lire avant de commander ${chev}M6 9l6 6 6-6"/></svg></summary>${ks.map(k=>`<p>${ks.length>1?`<b>${PRODUCTS[k].name}.</b> `:''}${INFO[k].p}</p>`).join('')}</details>`;
-function sheetInfo(k){const f=INFO[k];return `<p>${f.t}</p><h3>Dedans</h3><dl class="comp">${f.c.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${f.b.length?`<h3>Ce que ça t'apporte</h3><ul class="inc">${f.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="use">${f.u}</p>${caution(f.of||[k])}`}
+const caution=ks=>`<details class="caut"><summary>Bon à savoir ${chev}M6 9l6 6 6-6"/></svg></summary>${ks.map(k=>`<p>${ks.length>1?`<b>${PRODUCTS[k].name}.</b> `:''}${INFO[k].p}</p>`).join('')}</details>`;
+function sheetInfo(k){const f=INFO[k];return `<p>${f.t}</p>${f.b.length?`<h3>Ce que ça t'apporte</h3><ul class="inc">${f.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="use">${f.u}</p><details class="caut"><summary>Composition ${chev}M6 9l6 6 6-6"/></svg></summary><dl class="comp">${f.c.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></details>${caution(f.of||[k])}`}
 function openProduct(k,fromList){const p=PRODUCTS[k];
-  openSheet(`${fromList?`<button class="listback" data-list>${chev}M15 5l-7 7 7 7"/></svg>Tous les produits</button>`:''}${hero(k)}<h2>${p.name}</h2>${sheetInfo(k)}<div class="cta buy n${p.opts.length}">${p.opts.map(o=>`<a class="btn ${o.main?'btn-green':'btn-line'}" ${ext(o.u)}>${o.l}</a>`).join('')}</div>`)}
+  openSheet(`${fromList?`<button class="listback" data-list>${chev}M15 5l-7 7 7 7"/></svg>Tous les produits</button>`:''}${hero(k)}<h2>${p.name}</h2>${sheetInfo(k)}<div class="cta buy n${p.opts.length}">${p.opts.map(o=>`<a class="btn ${o.main?'btn-green':'btn-line'}${o.l[0]==='×'?' q':''}" ${ext(o.u)}>${o.l}</a>`).join('')}</div>`)}
 function openSheet(html){const d=$('#sheet');
   d.innerHTML=`<div class="sheet"><button class="x" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${html}</div>`;
   d.querySelector('.x').onclick=()=>d.close();if(!d.open)d.showModal();document.body.classList.add('locked');d.scrollTop=0}

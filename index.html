@@ -149,6 +149,8 @@ body.home{background:var(--bg)}
 .comp{margin:0 0 22px;border-top:1px solid var(--line)}.comp div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.35}.comp dt{font-weight:500}.comp dd{margin:0;color:var(--soft);text-align:right;flex:none;max-width:52%}
 .sheet>.use{font-size:.92rem;margin:12px 0 6px}.sheet .cta{padding-bottom:14px}
 
+.caut{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 4px}.caut summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:600}.caut summary::-webkit-details-marker{display:none}.caut summary svg{transition:transform .2s;flex:none}.caut[open] summary svg{transform:rotate(180deg)}.caut p{margin:0 0 12px;font-size:.95rem;line-height:1.5;color:var(--ink)}
+
 /* Questionnaire */
 .qbar{position:sticky;top:0;background:var(--bg);z-index:10;padding-top:8px}
 .qrow{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:44px;text-align:center;font-weight:600;font-size:.95rem}
@@ -285,7 +287,7 @@ const G={peach:'linear-gradient(145deg,#FFDFCC,#F9C9C1)',sand:'linear-gradient(1
 const vis=a=>`<span class="vis ${a.length>1?'two':''}">${a.map(k=>I[k]).join('')}</span>`;
 const LOOK={ // visuel, fond, phrase courte
   gen3:[['gen3'],G.peach,'12 g de collagène, vitamine C, zinc et biotine'],pulse:[['pulse'],G.sand,'Collagène marin, vitamines et antioxydants'],bao:[['bao'],G.rose,'7 fibres, vitamines C et B2'],
-  stm:[['stm'],G.lilac,'Curcuma, ginseng et astaxanthine'],bundle_stm_bao:[['stm','bao'],G.peach,'Le duo fibres et plantes'],stm3d:[['stm3d'],G.sand,'NAD+, resvératrol et ginseng'],omega:[['omega'],G.rose,'Oméga-3, vitamine D3 et olive'],liv:[['liv'],G.lilac,'Cerise, grenade, myrtille et glutathion'],
+  stm:[['stm'],G.lilac,'14 plantes et algues en une gélule'],bundle_stm_bao:[['stm','bao'],G.peach,'Le duo fibres et plantes'],stm3d:[['stm3d'],G.sand,'NAD+, resvératrol et ginseng'],omega:[['omega'],G.rose,'Oméga-3, vitamine D3 et olive'],liv:[['liv'],G.lilac,'8 fruits, glutathion et resvératrol'],
   ventre_plat:[['bao'],G.rose,'Alimentation et exercices'],cortisol:[['stm','bao'],G.lilac,'Repas simples, routine douce'],perte_poids:[['pulse'],G.sand,'Rééquilibrage et recettes'],cellulite:[['gen3'],G.peach,'Alimentation et peau']};
 const hero=k=>`<div class="hero2" style="background:${LOOK[k][1]}">${vis(LOOK[k][0])}</div>`;
 const thumb=k=>`<span class="thumb" style="background:${LOOK[k][1]}">${vis(LOOK[k][0])}</span>`;
@@ -293,36 +295,45 @@ const card=(k,name,attr)=>`<button class="card" ${attr}="${k}" style="background
 /* Fiches : composition = fiches officielles JIFU ; bienfaits = formulations autorisées dans l'Union européenne.
    Ne pas ajouter de promesse santé ici sans vérifier qu'elle est autorisée et que la dose suffit. */
 const INFO={
-  gen3:{t:"Un complexe beauté complet, bien plus qu'un simple collagène. Goût framboise, sans sucres.",
-    c:[['Collagène bovin et marin','12 075 mg'],['Zinc','60 % des besoins'],['Biotine','70 % des besoins'],['Vitamine C','19 % des besoins'],['Vitamines B3, B5, B6 et B12',''],['Élastine, açaï, grenade, rose','']],
-    b:["La vitamine C contribue à la formation normale de collagène pour la peau","Le zinc et la biotine contribuent au maintien d'une peau et de cheveux normaux","Le zinc contribue au maintien d'ongles normaux"],
-    u:"1 dose par jour dans 250 ml d'eau froide. Contient du poisson."},
+  gen3:{t:"Un complexe beauté complet, bien plus qu'un simple collagène. Goût framboise.",
+    c:[['Collagène bovin et marin','12 075 mg'],['Zinc','60 % des besoins'],['Biotine','70 % des besoins'],['Vitamine C','19 % des besoins'],['Vitamines B6 et B12','71 et 72 % des besoins'],['Vitamines B3 et B5','38 et 33 % des besoins'],['L-cystéine','250 mg'],['Élastine, grenade, myrtille, rose','']],
+    b:["La vitamine C contribue à la formation normale de collagène pour la peau","Le zinc et la biotine contribuent au maintien d'une peau et de cheveux normaux","Le zinc contribue au maintien d'ongles normaux","Les vitamines B3, B5, B6 et B12 contribuent à réduire la fatigue"],
+    u:"1 dose par jour dans 250 ml d'eau. Un pot contient 15 portions. Contient du poisson.",
+    p:"Déconseillé aux femmes enceintes ou allaitantes, aux enfants et aux adolescents, et en cas de calculs rénaux ou de maladie rénale. Demande l'avis de ton médecin si tu es diabétique, prédiabétique ou asthmatique, si tu prends un anticoagulant de type antivitamine K, ou si ton apport en sodium, potassium ou calcium est contrôlé. Ne prends pas d'autre complément contenant du zinc en même temps, comme le Café Pulse. Avant une prise de sang, signale que tu prends de la biotine."},
   pulse:{t:"26 actifs réunis dans un seul sachet : collagène, vitamines, minéraux, plantes et antioxydants.",
     c:[['Collagène marin','2 700 mg'],['Vitamine A','63 % des besoins'],['Vitamine E','33 % des besoins'],['Vitamines B3, B6 et B12','24 à 29 % des besoins'],['Zinc et chrome','30 % des besoins'],['Ginseng rouge, cordyceps, reishi','1 000 mg'],['Inuline (fibres)','1 700 mg']],
     b:["Les vitamines B3, B6 et B12 contribuent à réduire la fatigue","La vitamine E et le zinc contribuent à protéger les cellules du stress oxydatif","Le zinc contribue au maintien d'une peau normale","Le chrome contribue au métabolisme normal des glucides, lipides et protéines"],
-    u:"Dosages pour 2 sachets par jour, chacun dans 120 à 150 ml d'eau chaude. Contient de la caféine et du poisson."},
+    u:"Dosages pour 2 sachets par jour, chacun dans 120 à 150 ml d'eau chaude. Contient de la caféine et du poisson.",
+    p:"Déconseillé avant 18 ans, pendant la grossesse et l'allaitement. Demande l'avis de ton médecin si tu prends un médicament ou si tu es sous surveillance médicale. Ne dépasse pas 2 sachets par jour. Peut contenir des traces de lait ou de soja. Contient du zinc : ne le prends pas en même temps que le Gen3."},
   bao:{t:"7 fibres différentes, de l'acérola et des vitamines en une boisson. Goût orange-pamplemousse.",
     c:[['Fibres de baobab','600 mg'],['Fructo-oligosaccharides (FOS)','570 mg'],['Glucomannane de konjac','550 mg'],['Inuline','500 mg'],['Fibres d\'acacia, de pomme et d\'agrumes','560 mg'],['Vitamine B2','71 % des besoins'],['Vitamine C','64 % des besoins'],['Lactobacillus acidophilus tyndallisé','3 milliards']],
     b:["Les vitamines B2 et C contribuent à réduire la fatigue","La vitamine C contribue au fonctionnement normal du système immunitaire","La vitamine B2 contribue au maintien d'une peau normale"],
-    u:"1 mesure (5 g) par jour dans 250 ml d'eau ou de jus. Un pot contient 50 portions."},
-  stm:{t:"Une formule quotidienne de plantes et d'algue, en une seule gélule.",
-    c:[['Curcuma',''],['Ginseng',''],['Astragale',''],['Resvératrol et quercétine','polyphénols'],['Astaxanthine',"issue d'algue"],['Chardon-Marie','']],b:[],u:"1 gélule par jour. 30 gélules par flacon."},
+    u:"1 mesure (5 g) par jour dans 250 ml d'eau ou de jus. Un pot contient 50 portions.",
+    p:"Ne dépasse pas 1 mesure par jour. Tenir hors de portée des enfants. En cas de grossesse, d'allaitement ou de traitement, demande l'avis de ton médecin."},
+  stm:{t:"14 plantes et algues réunies dans une seule gélule. Végétarien et sans gluten.",
+    c:[['Ashwagandha et basilic sacré',''],['Ginseng et astragale',''],['Curcuma et gingembre','avec poivre noir'],['Romarin, chardon-Marie, gotu kola',''],['Resvératrol et quercétine','extraits à 98 % et 95 %'],['Spiruline et astaxanthine','issues d\'algues']],b:[],
+    u:"1 gélule par jour, de préférence le matin. 30 gélules par flacon.",
+    p:"Demande l'avis d'un professionnel de santé avant d'en prendre si tu as moins de 18 ans, si tu es enceinte, si tu allaites, si tu as un problème de santé ou si tu prends un médicament. Ne dépasse pas 1 gélule par jour."},
   bundle_stm_bao:{t:"Les deux essentiels réunis : une gélule de plantes et une boisson aux fibres.",
-    c:[['STM','curcuma, ginseng, astaxanthine'],['BAO+','7 fibres, vitamines C et B2']],b:[],u:"1 gélule de STM par jour. 1 mesure de BAO+ par jour dans 250 ml d'eau."},
+    c:[['STM','14 plantes et algues'],['BAO+','7 fibres, vitamines C et B2']],b:[],u:"1 gélule de STM par jour. 1 mesure de BAO+ par jour dans 250 ml d'eau."},
   stm3d:{t:"Une formule concentrée de 821 mg, en une seule gélule.",
-    c:[['NAD+',''],['Nicotinamide riboside','forme de vitamine B3'],['TMG',''],['Resvératrol',"extrait à 98 %"],['Glutathion',''],['Ginseng','']],b:[],u:"1 gélule par jour. Contient de la caféine."},
+    c:[['NAD+',''],['Nicotinamide riboside','forme de vitamine B3'],['TMG',''],['Resvératrol',"extrait à 98 %"],['Glutathion',''],['Ginseng','']],b:[],u:"1 gélule par jour. Contient de la caféine.",
+    p:"Demande l'avis de ton médecin avant d'en prendre si tu es enceinte, si tu allaites, si tu as un problème de santé ou si tu prends un médicament. Lis l'étiquette avant utilisation."},
   omega:{t:"Des oméga-3 associés à l'olive et à la vitamine D3.",
     c:[['Oméga-3','1 370 mg'],['dont EPA et DHA','1 278 mg'],['Vitamine D3','25 µg'],["Huile d'olive extra vierge",'380 mg'],['Argousier et rose musquée','120 mg']],
     b:["L'EPA et le DHA contribuent à une fonction cardiaque normale","Le DHA contribue au fonctionnement normal du cerveau","La vitamine D contribue au fonctionnement normal du système immunitaire et au maintien d'une ossature normale"],
-    u:"1 à 2 capsules par jour au cours d'un repas. Dosages pour 2 capsules. Contient du poisson."},
-  liv:{t:"Un concentré de fruits en gel, prêt à prendre.",
-    c:[['Cerise douce','8 525 mg'],['Glutathion','250 mg'],['Grenade, myrtille, raisin','465 mg'],['Resvératrol','108 mg'],['Aloe vera, açaí, goji, acérola','']],b:[],u:"1 sachet de 30 ml par jour, de préférence le matin."},
+    u:"1 à 2 capsules par jour au cours d'un repas. Dosages pour 2 capsules. Contient du poisson.",
+    p:"Demande l'avis de ton médecin avant d'en prendre si tu es enceinte, si tu allaites, si tu as un problème de santé ou si tu prends un médicament. Lis l'étiquette avant utilisation."},
+  liv:{t:"8 fruits, du glutathion et du resvératrol dans un gel prêt à prendre.",
+    c:[['Cerise douce','8 525 mg'],['Glutathion','250 mg'],['Raisin, myrtille et grenade','465 mg'],['Resvératrol','108 mg'],['Aloe vera','62 mg'],['Acérola, canneberge, goji et açaï','']],b:[],
+    u:"1 sachet de 30 ml par jour, jamais à jeun.",
+    p:"Ne pas prendre à jeun. Interdit aux femmes enceintes ou allaitantes et aux moins de 18 ans. Ne pas prendre le même jour qu'un autre produit contenant du thé vert. Demande l'avis de ton médecin si tu suis un traitement ou en cas d'utilisation prolongée."},
 };
 const PACK_PRODUCTS={ventre_plat:['bao'],cortisol:['bundle_stm_bao','stm3d','stm','bao'],perte_poids:['pulse'],cellulite:['gen3']};
 const PACKS = {
   ventre_plat:{pour:"tu veux te sentir plus légère et mieux manger au quotidien.",name:'Programme Ventre Plat',tagline:"Alimentation, exercices et bonnes habitudes",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire simple avec des repas rassasiants","Des exercices ciblés pour la sangle abdominale","BAO+ : 7 fibres, acérola, vitamines C et B2","Mes habitudes quotidiennes, mes conseils et le groupe de soutien"],
     options:[{label:'3 pots',sub:'Conseillé',url:LINKS.bao_3,main:true,rec:true},{label:'1 pot',sub:'Pour découvrir',url:LINKS.bao}]},
-  cortisol:{pour:"tu traverses une période chargée et tu veux reprendre un bon rythme.",name:'Programme Cortisol',tagline:"Repas simples et routine plus douce",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire avec des idées de repas simples","De petites habitudes pour souffler dans la journée","STM : curcuma, ginseng, resvératrol et astaxanthine","BAO+ : 7 fibres, acérola, vitamines C et B2","Mon accompagnement, mes conseils et le groupe de soutien"],
+  cortisol:{pour:"tu traverses une période chargée et tu veux reprendre un bon rythme.",name:'Programme Cortisol',tagline:"Repas simples et routine plus douce",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un programme alimentaire avec des idées de repas simples","De petites habitudes pour souffler dans la journée","STM : 14 plantes et algues, dont curcuma et ginseng","BAO+ : 7 fibres, acérola, vitamines C et B2","Mon accompagnement, mes conseils et le groupe de soutien"],
     options:[{label:'3 BAO+ et 1 STM',sub:'Conseillé',url:LINKS.stm_bao_3mois,main:true,rec:true},{label:'1 BAO+ et 1 STM',sub:'Pour découvrir',url:LINKS.stm_bao_1mois}]},
   perte_poids:{pour:"tu veux perdre du poids avec de meilleures habitudes à table.",name:'Programme Perte de Poids',tagline:"Rééquilibrage alimentaire et recettes",detox:true,includes:["Une première semaine pour repartir sur de bonnes bases","Un rééquilibrage alimentaire avec plans de repas simples et recettes gourmandes","Un challenge de 30 jours avec accès à la communauté de challengers","Café Pulse : collagène marin, vitamines, chrome et ginseng rouge"],
     options:[{label:'Pack de 3',sub:'3 Café Pulse',url:LINKS.pulse_3,main:true},{label:'Pour découvrir',sub:'1 Café Pulse',url:LINKS.pulse}]},
@@ -433,7 +444,7 @@ function productOrder(main){
 function buy(p){return `<div class="cta buy ${p.options.length>1?'duo':''}">${[...p.options].reverse().map(o=>`<a class="btn ${o.main?'btn-green':'btn-line'}" ${ext(o.url)}><span>${o.label}<small>${o.sub}</small></span></a>`).join('')}</div>`}
 function progCard(k,first){const p=PACKS[k];return `<article class="prog ${first?'first':''}">
   <div class="prog-top">${hero(k)}<div><h3>${p.name}</h3><p>${p.tagline}</p></div></div><p class="for"><b>Pour toi si</b> ${p.pour}</p>
-  <details ${first?'open':''}><summary>Ce qui est inclus ${chev}M6 9l6 6 6-6"/></svg></summary><ul class="inc">${p.includes.map(i=>`<li>${i}</li>`).join('')}</ul></details>
+  <details ${first?'open':''}><summary>Ce qui est inclus ${chev}M6 9l6 6 6-6"/></svg></summary><ul class="inc">${p.includes.map(i=>`<li>${i}</li>`).join('')}</ul></details>${caution(LOOK[k][0])}
 ${first==='res'?'':buy(p)}</article>`}
 function results(){
   const main=recommend(),needs=NEEDS.filter(n=>(A.needs||[]).includes(n[0])).map(n=>n[1].split(',')[0]).join(', ');
@@ -445,7 +456,8 @@ function results(){
   <div class="foot" style="margin-top:28px"><div class="wrap">${LEGAL}</div></div><div class="qnav">${`<div class="wrap">${buy(PACKS[main[0]])}</div>`}</div>`;
 }
 function row(k,hide){const p=PRODUCTS[k];return `<button class="prow" data-product="${k}" ${hide?'hidden':''}>${thumb(k)}<span><b>${p.name}</b><span class="t">${LOOK[k][2]}</span></span>${chev}M9 5l7 7-7 7"/></svg></button>`}
-function sheetInfo(k){const f=INFO[k];return `<p>${f.t}</p><h3>Dedans</h3><dl class="comp">${f.c.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${f.b.length?`<h3>Ce que ça t'apporte</h3><ul class="inc">${f.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="use">${f.u}</p>`}
+const caution=ks=>`<details class="caut"><summary>Précautions à lire avant de commander ${chev}M6 9l6 6 6-6"/></svg></summary>${ks.map(k=>`<p>${ks.length>1?`<b>${PRODUCTS[k].name}.</b> `:''}${INFO[k].p}</p>`).join('')}</details>`;
+function sheetInfo(k){const f=INFO[k];return `<p>${f.t}</p><h3>Dedans</h3><dl class="comp">${f.c.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${f.b.length?`<h3>Ce que ça t'apporte</h3><ul class="inc">${f.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="use">${f.u}</p>${caution(k==='bundle_stm_bao'?['stm','bao']:[k])}`}
 function openProduct(k,fromList){const p=PRODUCTS[k];
   openSheet(`${fromList?`<button class="listback" data-list>${chev}M15 5l-7 7 7 7"/></svg>Tous les produits</button>`:''}${hero(k)}<h2>${p.name}</h2>${sheetInfo(k)}<div class="cta ${p.bundleUrl?'duo buy':''}">${p.bundleUrl?`<a class="btn btn-line" ${ext(p.url)}>${p.label?`<span>${p.label}<small>Pour découvrir</small></span>`:"À l'unité"}</a><a class="btn btn-green" ${ext(p.bundleUrl)}>${p.label?`<span>${p.bundleLabel}<small>Conseillé</small></span>`:p.bundleLabel}</a>`:`<a class="btn btn-green" ${ext(p.url)}>Voir sur la boutique</a>`}</div>`)}
 function openSheet(html){const d=$('#sheet');

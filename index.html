@@ -490,5 +490,24 @@ function openSheet(html){const d=$('#sheet');
 $('#sheet').addEventListener('close',()=>document.body.classList.remove('locked'));
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')e.target.close()});
 </script>
+<!-- ============ COMPTEUR DE STATISTIQUES (GoatCounter) ============
+     Tableau de bord : https://glowupbyk.goatcounter.com -->
+<script>
+window.goatcounter={path:()=>location.pathname,title:'Arrivées sur la page'};
+(()=>{
+  const compte=(path,title)=>{try{window.goatcounter.count({path,title,event:true})}catch(_){}};
+  const boutique={};
+  Object.values(PRODUCTS).forEach(p=>p.opts.forEach(o=>{boutique[o.u]=o.l.startsWith('Voir')?p.name:o.l[0]==='×'?p.name+' '+o.l:o.l}));
+  document.addEventListener('click',e=>{
+    const t=s=>e.target.closest&&e.target.closest(s);
+    if(t('a.gift'))return compte('guide','Clic sur le guide gratuit');
+    const p=t('[data-product]');if(p)return compte('fiche '+PRODUCTS[p.dataset.product].name,'Ouvre la fiche produit');
+    const g=t('[data-prog]');if(g)return compte('fiche '+PACKS[g.dataset.prog].name,'Ouvre la fiche programme');
+    const a=t('a[href]'),nom=a&&boutique[a.getAttribute('href')];
+    if(nom)compte('boutique '+nom,'Part vers la boutique JIFU');
+  },true);
+})();
+</script>
+<script data-goatcounter="https://glowupbyk.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
